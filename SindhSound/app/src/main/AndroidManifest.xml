@@ -7,7 +7,7 @@
         android:theme="@style/Theme.SindhSound"
         android:supportsRtl="true">
         <activity
-            android:name=".MainActivity"
+            android:name="dev.shaheerbhutto.sindhisound.MainActivity"
             android:exported="true"
             android:launchMode="singleTop">
             <intent-filter>
