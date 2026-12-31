@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171412">
+<title>BUDAAR — keep the songs</title>
+<meta name="description" content="BUDAAR is a personal music-link desk for organising links, playlists and audio files.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#191513;--paper:#eee7dc;--paper2:#e4d9ca;--muted:#8e8174;--line:rgba(55,39,29,.16);--wine:#762c35;--red:#a44743;--gold:#c69b63;--card:#f6f0e7;--dark:#211b18;--radius:23px;--shadow:0 22px 65px rgba(36,23,17,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+a{color:inherit}.shell{max-width:1220px;margin:auto;padding:0 28px}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand-mark{height:38px;width:38px;border-radius:50%;display:grid;place-items:center;background:var(--wine);color:#f6e9d8;font-family:"Playfair Display";font-size:19px}.brand-name{font-size:18px;font-weight:700;letter-spacing:.19em}.brand-sub{display:block;font:10px "DM Mono";letter-spacing:.12em;color:var(--muted);margin-top:3px}.nav{display:flex;align-items:center;gap:26px;font:11px "DM Mono";letter-spacing:.09em;text-transform:uppercase;color:#76685b}.nav a{text-decoration:none}.nav a:hover{color:var(--wine)}.status{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:9px 13px;font:10px "DM Mono";letter-spacing:.08em;color:#6a5b50}.dot{height:7px;width:7px;border-radius:50%;background:#87966c;box-shadow:0 0 0 4px rgba(135,150,108,.13)}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:45px;align-items:center;padding:66px 0 58px}.eyebrow{font:10px "DM Mono";letter-spacing:.19em;color:var(--wine);text-transform:uppercase;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";height:1px;width:30px;background:var(--wine)}h1{font:clamp(54px,7.1vw,94px)/.95 "Playfair Display",serif;font-weight:500;letter-spacing:-.045em;margin:22px 0 20px;max-width:700px}h1 em{color:var(--wine);font-style:italic}.hero-copy{max-width:510px;color:#75685c;font-size:15px;line-height:1.8}.script{font-family:serif;font-size:26px;color:#8e4a42;direction:rtl;margin-top:27px;letter-spacing:.02em}.hero-actions{display:flex;gap:12px;align-items:center;margin-top:28px}.btn{border:0;cursor:pointer;border-radius:999px;padding:13px 20px;font:600 12px "DM Sans";transition:.2s;display:inline-flex;align-items:center;gap:9px}.btn-primary{background:var(--wine);color:#fff3e6;box-shadow:0 8px 20px rgba(118,44,53,.18)}.btn-primary:hover{background:#5f202a;transform:translateY(-1px)}.btn-soft{background:transparent;border:1px solid var(--line);color:#5e5148}.btn-soft:hover{background:#e7dccc}.tiny-note{font:10px "DM Mono";color:var(--muted);margin-top:15px;letter-spacing:.04em}
+.artboard{position:relative;height:390px;max-width:490px;width:100%;margin-left:auto}.art-card{position:absolute;overflow:hidden;border:7px solid #f5eee4;box-shadow:var(--shadow)}.art-card.one{left:0;top:14px;width:46%;height:205px;transform:rotate(-5deg);background:linear-gradient(140deg,#c8a47a,#6c3c36 60%,#211b18)}.art-card.two{right:1%;top:0;width:49%;height:245px;transform:rotate(4deg);background:linear-gradient(145deg,#e7d5b9 0 27%,#8d3b42 28% 63%,#35201f 64%)}.art-card.three{left:23%;bottom:0;width:47%;height:207px;transform:rotate(2deg);background:linear-gradient(135deg,#1c1a18,#755b45 54%,#c49b6d)}.art-card.four{right:0;bottom:8px;width:27%;height:130px;transform:rotate(-7deg);background:linear-gradient(135deg,#e3cbb3,#9d4948)}.art-label{position:absolute;left:15px;bottom:14px;color:#fff4e5;font:10px "DM Mono";letter-spacing:.15em;text-transform:uppercase}.art-card svg{width:100%;height:100%;display:block}.rose{position:absolute;right:22px;top:78px;font-size:62px;color:#7f2936;filter:drop-shadow(0 12px 12px #35201880);transform:rotate(14deg)}.grain-caption{position:absolute;right:2px;bottom:-7px;font:10px "DM Mono";letter-spacing:.16em;color:#8b7a6d}
+.dividerline{border:0;border-top:1px solid var(--line)}
+.workspace{padding:56px 0 75px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.section-kicker{font:10px "DM Mono";letter-spacing:.17em;color:var(--wine);text-transform:uppercase}.section-head h2{font:42px "Playfair Display";font-weight:500;letter-spacing:-.035em;margin:9px 0 0}.section-note{color:#88796b;font-size:12px;max-width:310px;line-height:1.6;text-align:right}
+.desk{display:grid;grid-template-columns:1fr 330px;gap:18px;align-items:start}.panel{background:var(--card);border:1px solid rgba(66,47,34,.1);border-radius:var(--radius);box-shadow:0 12px 35px rgba(42,28,19,.06)}.main-panel{padding:25px}.side-panel{background:var(--dark);color:#efe4d6;padding:23px;position:sticky;top:20px}.panel-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.panel-title h3{font:22px "Playfair Display";font-weight:500;margin:0}.mono{font:10px "DM Mono";letter-spacing:.1em;color:var(--muted);text-transform:uppercase}.tabs{display:flex;gap:7px;margin:0 0 14px}.tab{font:10px "DM Mono";letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:#76685b;padding:9px 13px;border-radius:99px;cursor:pointer}.tab.active{background:#32241f;border-color:#32241f;color:#f4e6d7}
+textarea{width:100%;resize:vertical;min-height:128px;border:1px solid var(--line);border-radius:15px;padding:16px;background:#eee6da;color:var(--ink);font:13px/1.7 "DM Mono";outline:none}textarea:focus{border-color:#9b5552;box-shadow:0 0 0 3px rgba(164,71,67,.1)}.input-hint{display:flex;justify-content:space-between;gap:15px;font:10px "DM Mono";color:#968779;margin:9px 2px 17px}.drop{border:1px dashed #b9a99a;border-radius:15px;padding:21px;text-align:center;background:#f0e9df;display:none}.drop.show{display:block}.drop strong{font:14px "Playfair Display";font-weight:500}.drop p{font-size:11px;color:#88796b;margin:7px 0 12px}.drop input{max-width:240px;font:11px "DM Mono"}.form-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.form-actions .mono{margin-left:auto}.queue-head{display:flex;align-items:center;justify-content:space-between;margin-top:28px;padding-top:21px;border-top:1px solid var(--line)}.queue-head h4{font:20px "Playfair Display";font-weight:500;margin:0}.queue-list{margin-top:12px;display:grid;gap:8px}.empty{border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:#958678;font-size:12px;line-height:1.7}.track{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border-radius:14px;background:#eee7dc;border:1px solid rgba(66,47,34,.08)}.track-icon{width:38px;height:38px;border-radius:11px;background:#382823;color:#e9cda8;display:grid;place-items:center;font:16px "Playfair Display"}.track-name{font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track-meta{font:9px "DM Mono";color:#938272;margin-top:5px;letter-spacing:.05em}.track-action{border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 11px;font:10px "DM Mono";cursor:pointer;color:#604f44}.track-action:hover{background:#ded0bf}.track-audio{grid-column:2/4;width:100%;height:30px}.side-panel .mono{color:#b39c88}.side-panel h3{font:27px "Playfair Display";font-weight:500;margin:11px 0 8px}.side-panel p{font-size:12px;line-height:1.7;color:#b7a99b}.side-rule{height:1px;background:#ffffff1b;margin:20px 0}.stat-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff16;font:11px "DM Mono";color:#d7c9b9}.stat-row b{color:#fff1df;font-weight:500}.side-panel .btn{margin-top:18px;width:100%;justify-content:center;background:#d0a06c;color:#211814}.side-panel .btn:disabled{opacity:.4;cursor:not-allowed}.fineprint{font-size:10px!important;color:#a69789!important;margin-top:14px}
+.footer{background:#1b1714;color:#eee1d1;padding:35px 0}.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-brand{font:18px "Playfair Display";letter-spacing:.14em}.footer small{font:10px "DM Mono";color:#99887a;letter-spacing:.06em}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,18px);padding:12px 17px;background:#211b18;color:#f4e7d9;border:1px solid #59443b;border-radius:99px;font:11px "DM Mono";opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:18px;padding-top:45px}.artboard{margin:0 auto;height:340px}.desk{grid-template-columns:1fr}.side-panel{position:static}.section-note{text-align:left}.section-head{align-items:start;flex-direction:column}.nav{gap:14px}.nav a:nth-child(2){display:none}}
+@media(max-width:540px){.shell{padding:0 17px}.topbar{height:68px}.nav{display:none}.status{font-size:9px;padding:8px 10px}.hero{padding:43px 0 32px}h1{font-size:58px}.hero-copy{font-size:13px}.artboard{height:280px;transform:scale(.96);transform-origin:top center;margin-bottom:-9px}.art-card.one{height:155px}.art-card.two{height:190px}.art-card.three{height:155px}.art-card.four{height:100px}.rose{font-size:44px}.workspace{padding:40px 0 50px}.section-head h2{font-size:35px}.main-panel{padding:17px}.side-panel{padding:19px}.input-hint{flex-direction:column;gap:5px}.form-actions .mono{width:100%;margin:5px 0 0}.track{grid-template-columns:34px minmax(0,1fr) auto;gap:9px;padding:9px}.track-icon{width:34px;height:34px}.footer-row{flex-direction:column;align-items:start}}
+</style>
+</head>
+<body>
+<header class="shell topbar">
+  <a class="brand" href="#">
+    <span class="brand-mark">ب</span>
+    <span><span class="brand-name">BUDAAR</span><span class="brand-sub">A PERSONAL SOUND DESK</span></span>
+  </a>
+  <nav class="nav"><a href="#desk">The desk</a><a href="#notes">How it works</a><a href="#footer">About</a></nav>
+  <div class="status"><span class="dot"></span> LOCAL-FIRST / ONLINE</div>
+</header>
+<main>
+<section class="shell hero">
+  <div>
+    <div class="eyebrow">SIDE A — YOUR MUSIC, YOUR WAY</div>
+    <h1>Keep the<br><em>songs.</em><br>Keep the source.</h1>
+    <p class="hero-copy">A small place for the tracks you keep coming back to. Collect links, organise playlists, add your own audio and take your files with you.</p>
+    <div class="script">آوازیں یاد رہتی ہیں</div>
+    <div class="hero-actions"><a class="btn btn-primary" href="#desk">Open your desk <span>↘</span></a><span class="mono">NO ACCOUNT NEEDED</span></div>
+    <div class="tiny-note">BUILT FOR THE LATE DRIVES, OLD SONGS & LONG PLAYLISTS.</div>
+  </div>
+  <div class="artboard" aria-label="Abstract vintage collage artwork">
+    <div class="art-card one">
+      <svg viewBox="0 0 220 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="road" x2="1" y2="1"><stop stop-color="#dfc39b"/><stop offset="1" stop-color="#633a34"/></linearGradient></defs><rect width="220" height="220" fill="url(#road)"/><circle cx="165" cy="42" r="35" fill="#f2dcb6" opacity=".5"/><path d="M0 155 Q100 105 220 160 L220 220H0Z" fill="#342b28"/><path d="M20 150 L70 112 178 112 206 155Z" fill="#e8dfd0"/><path d="M68 115 L93 90 151 90 178 115Z" fill="#a8a09a"/><circle cx="65" cy="157" r="16" fill="#171412"/><circle cx="167" cy="157" r="16" fill="#171412"/><path d="M104 136h40" stroke="#8c403d" stroke-width="4"/></svg>
+      <span class="art-label">01 / NIGHT DRIVE</span>
+    </div>
+    <div class="art-card two">
+      <svg viewBox="0 0 220 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="220" height="250" fill="#3b2827"/><circle cx="150" cy="75" r="74" fill="#9a4b4c"/><path d="M0 190 Q65 125 110 170 T220 160 V250H0Z" fill="#211917"/><path d="M36 0 Q84 43 68 108 T31 184" stroke="#e0b98d" stroke-width="20" fill="none" opacity=".6"/><path d="M110 40 Q165 22 190 70" stroke="#e8d1b5" stroke-width="3" fill="none" opacity=".55"/></svg>
+      <span class="art-label">02 / ROSE HOUR</span>
+    </div>
+    <div class="art-card three">
+      <svg viewBox="0 0 220 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="220" height="220" fill="#292321"/><path d="M0 140 Q100 75 220 130V220H0Z" fill="#6e5848"/><path d="M18 184 Q100 90 202 180" stroke="#d4b28a" stroke-width="7" fill="none"/><path d="M80 0 L105 220 M120 0L145 220" stroke="#a78b6c" opacity=".35" stroke-width="2"/><circle cx="110" cy="65" r="35" fill="#a64949" opacity=".85"/></svg>
+      <span class="art-label">03 / SIDE B</span>
+    </div>
+    <div class="art-card four"><div class="rose">✿</div><span class="art-label">KEEP IT CLOSE</span></div>
+    <div class="grain-caption">A LITTLE NOSTALGIA NEVER HURT.</div>
+  </div>
+</section>
+<hr class="shell dividerline">
+<section class="shell workspace" id="desk">
+  <div class="section-head"><div><div class="section-kicker">THE PERSONAL ARCHIVE / 001</div><h2>Build your listening pile.</h2></div><div class="section-note">Paste music links, drop a playlist, or add audio files already on your phone or computer.</div></div>
+  <div class="desk">
+    <section class="panel main-panel">
+      <div class="panel-title"><h3>Add to the collection</h3><span class="mono">01 — COLLECT</span></div>
+      <div class="tabs"><button class="tab active" id="tabLinks" type="button">Paste links</button><button class="tab" id="tabFiles" type="button">Add files</button></div>
+      <div id="linkPane">
+        <textarea id="linkInput" spellcheck="false" placeholder="Paste one link per line…&#10;&#10;https://example.com/song.mp3&#10;https://youtube.com/watch?v=…&#10;https://open.spotify.com/track/…&#10;&#10;You can also paste M3U / PLS playlist text."></textarea>
+        <div class="input-hint"><span>ONE LINK PER LINE · BATCH PASTE IS SUPPORTED</span><span>DIRECT AUDIO + PLATFORM LINKS</span></div>
+      </div>
+      <div class="drop" id="filePane">
+        <strong>Bring your own tracks.</strong>
+        <p>Select audio files or an M3U / PLS playlist from your device.</p>
+        <input id="fileInput" type="file" multiple accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac,.m3u,.m3u8,.pls">
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="addBtn" type="button">Add to collection <span>＋</span></button>
+        <button class="btn btn-soft" id="clearInput" type="button">Clear</button>
+        <span class="mono">YOUR LIST STAYS IN THIS BROWSER</span>
+      </div>
+      <div class="queue-head"><h4>Your collection <span class="mono" id="countLabel">00 ITEMS</span></h4><button class="btn btn-soft" id="clearQueue" type="button">Clear list</button></div>
+      <div class="queue-list" id="queueList"><div class="empty">Nothing saved here yet.<br>Start with a song link or a file from your device.</div></div>
+    </section>
+    <aside class="panel side-panel" id="notes">
+      <div class="mono">YOUR SESSION / LIVE</div>
+      <h3>Keep it simple.<br>Keep it yours.</h3>
+      <p>BUDAAR organises links and user-provided audio. It does not bypass streaming services or copy protected music.</p>
+      <div class="side-rule"></div>
+      <div class="stat-row"><span>IN YOUR COLLECTION</span><b id="statItems">0</b></div>
+      <div class="stat-row"><span>DIRECT AUDIO LINKS</span><b id="statAudio">0</b></div>
+      <div class="stat-row"><span>PLATFORM LINKS</span><b id="statLinks">0</b></div>
+      <button class="btn" id="zipBtn" type="button" disabled>Export downloadable files · ZIP</button>
+      <p class="fineprint">ZIP export includes local files and direct audio URLs that allow browser access. Some websites block downloads from outside their own app; those links can still be opened at the original service. No account or server upload is used.</p>
+    </aside>
+  </div>
+</section>
+</main>
+<footer class="footer" id="footer"><div class="shell footer-row"><div><div class="footer-brand">BUDAAR</div><small>آوازیں یاد رہتی ہیں — SOME THINGS STAY WITH YOU.</small></div><small>LOCAL-FIRST · NO LOGIN · YOUR LINKS STAY YOURS</small></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const items=[];
+const storageKey="budaar-collection-v1";
+let toastTimer;
+function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),3000)}
+function extOf(url){try{return new URL(url).pathname.split("/").pop().split(".").pop().toLowerCase()}catch{return ""}}
+function safeName(s){return (s||"audio").replace(/[<>:"/\\|?*\x00-\x1f]/g,"_").slice(0,100)||"audio"}
+function classify(raw){
+ let url;try{url=new URL(raw)}catch{return null}
+ if(!["http:","https:"].includes(url.protocol))return null;
+ const host=url.hostname.toLowerCase().replace(/^www\./,"");
+ const ext=extOf(url.href);
+ const audioExt=["mp3","m4a","aac","wav","ogg","opus","flac","aiff","wma"];
+ if(audioExt.includes(ext))return {kind:"audio",url:url.href,name:decodeURIComponent(url.pathname.split("/").pop()||"audio"),ext};
+ let platform="web";
+ if(host==="youtube.com"||host==="youtu.be"||host.endsWith(".youtube.com")||host==="music.youtube.com")platform="YouTube";
+ else if(host==="open.spotify.com"||host.endsWith(".spotify.com"))platform="Spotify";
+ else if(host==="soundcloud.com"||host.endsWith(".soundcloud.com"))platform="SoundCloud";
+ else if(host==="music.apple.com"||host.endsWith(".music.apple.com"))platform="Apple Music";
+ else if(host==="deezer.com"||host.endsWith(".deezer.com"))platform="Deezer";
+ else if(host==="bandcamp.com"||host.endsWith(".bandcamp.com"))platform="Bandcamp";
+ else if(host==="tidal.com"||host.endsWith(".tidal.com"))platform="Tidal";
+ return {kind:"link",url:url.href,name:host,platform};
+}
+function parsePlaylist(text){
+ const out=[];const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const pls=lines.some(x=>/^file\d+\s*=/i.test(x));
+ for(const line of lines){
+  if(line.startsWith("#")||/^\[playlist\]/i.test(line)||/^(numberofentries|version)\s*=/i.test(line))continue;
+  const value=pls?line.replace(/^file\d+\s*=/i,"").trim():line;
+  if(/^https?:\/\//i.test(value))out.push(value);
+ }
+ return out;
+}
+function addRaw(raw){
+ const candidates=parsePlaylist(raw);
+ const maybe=candidates.length?candidates:[raw.trim()];
+ let added=0, skipped=0;
+ for(const value of maybe){
+  if(!value)continue;
+  const item=classify(value);
+  if(!item){skipped++;continue}
+  if(items.some(x=>x.url===item.url)){skipped++;continue}
+  item.id=crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random());
+  items.push(item);added++;
+ }
+ return {added,skipped};
+}
+function persist(){
+ try{localStorage.setItem(storageKey,JSON.stringify(items.filter(x=>x.kind==="link"||x.kind==="audio").map(x=>({kind:x.kind,url:x.url,name:x.name,ext:x.ext,platform:x.platform,id:x.id}))));}catch{}
+}
+function stats(){
+ $("countLabel").textContent=String(items.length).padStart(2,"0")+" ITEMS";
+ $("statItems").textContent=items.length;
+ $("statAudio").textContent=items.filter(x=>x.kind==="audio"||x.kind==="file").length;
+ $("statLinks").textContent=items.filter(x=>x.kind==="link").length;
+ $("zipBtn").disabled=!items.some(x=>x.kind==="file"||x.kind==="audio");
+}
+function iconFor(x){return x.kind==="file"?"♫":x.kind==="audio"?"♪":x.platform==="YouTube"?"▶":x.platform==="Spotify"?"◉":"↗"}
+function render(){
+ const root=$("queueList");root.innerHTML="";
+ if(!items.length){root.innerHTML='<div class="empty">Nothing saved here yet.<br>Start with a song link or a file from your device.</div>';stats();persist();return}
+ items.forEach((x,index)=>{
+  const row=document.createElement("div");row.className="track";
+  const ico=document.createElement("div");ico.className="track-icon";ico.textContent=iconFor(x);
+  const text=document.createElement("div");text.style.minWidth="0";
+  const name=document.createElement("div");name.className="track-name";name.textContent=x.name||"Untitled audio";
+  const meta=document.createElement("div");meta.className="track-meta";meta.textContent=x.kind==="file"?"DEVICE FILE · "+(x.ext||"AUDIO").toUpperCase():x.kind==="audio"?"DIRECT AUDIO · "+(x.ext||"FILE").toUpperCase():x.platform+" · OPEN ORIGINAL";
+  text.append(name,meta);
+  const action=document.createElement("button");action.className="track-action";action.type="button";action.textContent=x.kind==="link"?"Open ↗":"Save ↓";
+  action.addEventListener("click",()=>x.kind==="link"?window.open(x.url,"_blank","noopener,noreferrer"):saveItem(x));
+  const remove=document.createElement("button");remove.className="track-action";remove.type="button";remove.textContent="×";remove.title="Remove";remove.addEventListener("click",()=>{if(x.objectUrl)URL.revokeObjectURL(x.objectUrl);items.splice(index,1);render()});
+  row.append(ico,text,action,remove);
+  if(x.kind==="file"){const audio=document.createElement("audio");audio.className="track-audio";audio.controls=true;audio.preload="none";audio.src=x.objectUrl;row.append(audio)}
+  root.append(row);
+ });
+ stats();persist();
+}
+async function saveItem(x){
+ if(x.kind==="file"){
+  const a=document.createElement("a");a.href=x.objectUrl;a.download=x.name;a.click();return;
+ }
+ try{
+  const res=await fetch(x.url);if(!res.ok)throw new Error("Source returned "+res.status);
+  const blob=await res.blob();const a=document.createElement("a");const object=URL.createObjectURL(blob);a.href=object;a.download=x.name||"audio."+x.ext;a.click();setTimeout(()=>URL.revokeObjectURL(object),2000);
+ }catch(e){window.open(x.url,"_blank","noopener,noreferrer");toast("Direct save blocked by the source. Opened the original link instead.")}
+}
+function addFiles(fileList){
+ let added=0,skipped=0;
+ Array.from(fileList).forEach(file=>{
+  const ext=(file.name.split(".").pop()||"").toLowerCase();
+  if(["m3u","m3u8","pls"].includes(ext)){
+   const reader=new FileReader();reader.onload=()=>{const result=addRaw(String(reader.result||""));toast("Playlist: "+result.added+" link(s) added.");render()};reader.readAsText(file);return;
+  }
+  if(!file.type.startsWith("audio/")&&!["mp3","m4a","aac","wav","ogg","opus","flac","aiff","wma"].includes(ext)){skipped++;return}
+  if(items.some(x=>x.name===file.name&&x.size===file.size)){skipped++;return}
+  items.push({id:String(Date.now()+Math.random()),kind:"file",name:file.name,ext,file,size:file.size,objectUrl:URL.createObjectURL(file)});added++;
+ });
+ render();toast(added+" audio file(s) added"+(skipped?", "+skipped+" skipped":"")+".");
+}
+$("tabLinks").addEventListener("click",()=>{$("tabLinks").classList.add("active");$("tabFiles").classList.remove("active");$("linkPane").style.display="block";$("filePane").classList.remove("show")});
+$("tabFiles").addEventListener("click",()=>{$("tabFiles").classList.add("active");$("tabLinks").classList.remove("active");$("linkPane").style.display="none";$("filePane").classList.add("show")});
+$("addBtn").addEventListener("click",()=>{
+ const raw=$("linkInput").value.trim();if(!raw){$("tabFiles").click();$("fileInput").click();return}
+ const result=addRaw(raw);render();toast(result.added+" link(s) added"+(result.skipped?", "+result.skipped+" skipped":"")+".");
+ if(!result.added)toast("No supported links found. Paste http(s) links or playlist text.");
+});
+$("clearInput").addEventListener("click",()=>$("linkInput").value="");
+$("fileInput").addEventListener("change",e=>{if(e.target.files?.length)addFiles(e.target.files);e.target.value=""});
+$("clearQueue").addEventListener("click",()=>{items.forEach(x=>{if(x.objectUrl)URL.revokeObjectURL(x.objectUrl)});items.length=0;render();toast("Collection cleared.")});
+$("zipBtn").addEventListener("click",async()=>{
+ const candidates=items.filter(x=>x.kind==="file"||x.kind==="audio");if(!candidates.length)return;
+ if(!window.JSZip){toast("ZIP library unavailable. Check your internet connection.");return}
+ const btn=$("zipBtn");btn.disabled=true;btn.textContent="Preparing your ZIP…";
+ const zip=new JSZip();let saved=0,failed=[];
+ for(let i=0;i<candidates.length;i++){
+  const x=candidates[i];try{
+   let blob;
+   if(x.kind==="file")blob=x.file;
+   else{const r=await fetch(x.url);if(!r.ok)throw new Error("HTTP "+r.status);blob=await r.blob()}
+   const filename=safeName(x.name||("track-"+(i+1)+"."+x.ext));zip.file(String(i+1).padStart(2,"0")+"-"+filename,blob);saved++;
+  }catch(e){failed.push(x.name||x.url)}
+  btn.textContent="Packing "+(i+1)+"/"+candidates.length+"…";
+ }
+ try{
+  if(!saved){toast("No files could be added. Some sources block browser access.");return}
+  const blob=await zip.generateAsync({type:"blob"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="BUDAAR-collection.zip";a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  toast(saved+" file(s) packed"+(failed.length?"; "+failed.length+" source(s) blocked":"")+".");
+ }catch(e){toast("Could not create the ZIP in this browser.")}
+ finally{btn.textContent="Export downloadable files · ZIP";stats()}
+});
+const drop=$("filePane");
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.style.borderColor="#8b3d43";}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.style.borderColor="";}));
+drop.addEventListener("drop",e=>{if(e.dataTransfer.files?.length)addFiles(e.dataTransfer.files)});
+try{
+ const saved=JSON.parse(localStorage.getItem(storageKey)||"[]");
+ saved.forEach(x=>{if(x.kind==="link"||x.kind==="audio")items.push({...x,id:x.id||String(Date.now()+Math.random())})});
+}catch{}
+render();
+})();
+</script>
+</body>
+</html>
